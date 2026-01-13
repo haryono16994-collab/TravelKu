@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="products-container">
+    <div class="results-header">
+        <h2>✈️ Hasil Pencarian Penerbangan</h2>
+        <p>Menampilkan opsi terbaik untuk perjalanan Anda.</p>
+    </div>
+
+    {% if flights %}
+    <div class="flights-grid">
+        {% for f in flights %}
+        <div class="flight-card-pro">
+            <div class="card-header">
+                <span class="airline-name">
+                    <i class="fas fa-plane-departure"></i> {{ f.itineraries[0].segments[0].carrierCode }} - {{ f.itineraries[0].segments[0].number }}
+                </span>
+                {% if f.numberOfBookableSeats %}
+                <span class="seats-left">💺 {{ f.numberOfBookableSeats }} Kursi Sisa</span>
+                {% endif %}
+            </div>
+
+            <div class="card-main">
+                <div class="time-block">
+                    <span class="time">{{ f.itineraries[0].segments[0].departure.at | datetime("%H:%M") }}</span>
+                    <span class="iata">{{ f.itineraries[0].segments[0].departure.iataCode }}</span>
+                </div>
+
+                <div class="flight-path">
+                    <span class="duration">{{ f.itineraries[0].duration[2:] | lower }}</span>
+                    <div class="path-line">
+                        <div class="dot"></div>
+                        <i class="fas fa-plane"></i>
+                        <div class="dot"></div>
+                    </div>
+                    <span class="flight-type">Langsung</span>
+                </div>
+
+                <div class="time-block">
+                    <span class="time">{{ f.itineraries[0].segments[-1].arrival.at | datetime("%H:%M") }}</span>
+                    <span class="iata">{{ f.itineraries[0].segments[-1].arrival.iataCode }}</span>
+                </div>
+            </div>
+
+            <div class="card-details">
+                <span><i class="far fa-calendar-alt"></i> {{ f.itineraries[0].segments[0].departure.at | datetime("%d %b %Y") }}</span>
+                <span><i class="fas fa-subway"></i> {{ f.itineraries[0].segments[0].aircraft.code }}</span>
+            </div>
+
+            <div class="card-footer-pro">
+                <div class="price-section">
+                    <span class="price-label">Mulai dari</span>
+                    <span class="price-amount">IDR {{ "{:,.0f}".format(f.price.idr) }}</span>
+                </div>
+                <div class="button-group">
+                    <a href="/detail/{{ f.id }}" class="btn-detail">Lihat Detail</a>
+                    <a href="/add-to-cart/{{ f.id }}" class="btn-book">Pesan</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="no-results">
+        <img src="https://cdn-icons-png.flaticon.com/512/6195/6195454.png" alt="No flights">
+        <p>Belum ada hasil ditemukan. Silakan lakukan pencarian di halaman utama.</p>
+        <a href="/" class="btn-primary">Kembali ke Pencarian</a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

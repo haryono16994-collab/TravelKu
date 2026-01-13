@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelKu</title>
+
+    <!-- CSS UTAMA -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- CSS khusus cart/detail/checkout -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cart.css') }}">
+
+</head>
+<body>
+
+<div class="page-overlay">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo-wrapper">
+                <a href="/"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="TravelKu Logo" class="logo"></a>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/products">Tiket</a>
+            <a href="/cart">Keranjang</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- KONTEN HALAMAN -->
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+</div>
+
+<!-- OPTIONAL: SCRIPT -->
+<script>
+    // bisa tambahkan JS nanti jika mau interaksi tombol
+</script>
+
+</body>
+</html>

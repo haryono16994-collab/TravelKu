@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="detail-card">
+    <h2>✈️ Detail Penerbangan</h2>
+
+    {% set itinerary = flight.itineraries[0] %}
+    {% set segments = itinerary.segments %}
+    {% set first = segments[0] %}
+    {% set last = segments[-1] %}
+
+    <!-- RUTE -->
+    <p><b>Rute:</b> {{ first.departure.iataCode }} → {{ last.arrival.iataCode }}</p>
+
+    <!-- DURASI TOTAL -->
+    <p><b>Durasi Total:</b> {{ itinerary.duration | replace("PT", "") | replace("H", " jam ") | replace("M", " menit") }}</p>
+
+    <!-- JUMLAH TRANSIT -->
+    <p><b>Transit:</b> {{ segments | length - 1 }} kali</p>
+
+    <hr>
+
+    <h3>🗓 Jadwal Penerbangan</h3>
+
+    {% for seg in segments %}
+    <div class="segment-card">
+        <p><b>{{ seg.departure.iataCode }}</b> → <b>{{ seg.arrival.iataCode }}</b></p>
+        <p>✈️ Maskapai: {{ seg.carrierCode }} {{ seg.number }}</p>
+        <p>🛫 Berangkat: {{ seg.departure.at | datetime }} {% if seg.departure.terminal %}(Terminal {{ seg.departure.terminal }}){% endif %}</p>
+        <p>🛬 Tiba: {{ seg.arrival.at | datetime }} {% if seg.arrival.terminal %}(Terminal {{ seg.arrival.terminal }}){% endif %}</p>
+        {% if seg.aircraft %}
+        <p>🛩 Pesawat: {{ seg.aircraft.code }}</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <hr>
+
+    <!-- HARGA -->
+    <h3>💰 Harga</h3>
+    <p class="price">
+        IDR {{ "{:,.0f}".format(flight.price.idr) }}
+    </p>
+    <p class="text-muted">Estimasi harga (konversi USD → IDR)</p>
+
+    <hr>
+
+    <!-- Tombol Aksi -->
+    <div class="actions">
+        <!-- Tambah ke Keranjang -->
+        <a href="/add-to-cart/{{ flight.id }}" class="btn">
+            ➕ Tambah ke Keranjang
+        </a>
+
+        <!-- Checkout Langsung 1 Tiket -->
+        <a href="/checkout/{{ flight.id }}" class="btn order-btn">
+            🛒 Checkout Tiket Ini
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

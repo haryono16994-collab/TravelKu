@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="cart-container">
+    <div class="cart-header-pro">
+        <div class="header-text">
+            <h2>Pesanan Anda 📦</h2>
+            <p>Tinjau kembali pilihan penerbangan terbaik Anda sebelum melakukan pembayaran.</p>
+        </div>
+        <div class="cart-count">
+            <span>{{ cart|length }} Item</span>
+        </div>
+    </div>
+
+    <div class="cart-layout">
+        <div class="cart-items-wrapper">
+            {% if cart %}
+                {% for item in cart %}
+                <div class="cart-card-pro">
+                    <div class="card-top">
+                        <div class="airline-brand">
+                            <span class="carrier-badge">{{ item.itineraries[0].segments[0].carrierCode }}</span>
+                            <span class="flight-number">Flight Offer</span>
+                        </div>
+                        <div class="price-tag">
+                            IDR {{ "{:,.0f}".format(item.price.idr) }}
+                        </div>
+                    </div>
+                    
+                    <div class="card-mid">
+                        <div class="route-display">
+                            <div class="station">
+                                <span class="iata">{{ item.itineraries[0].segments[0].departure.iataCode }}</span>
+                                <span class="city">Origin</span>
+                            </div>
+                            
+                            <div class="trip-icon">
+                                <div class="line"></div>
+                                <span class="plane">✈</span>
+                                <div class="line"></div>
+                            </div>
+                            
+                            <div class="station">
+                                <span class="iata">{{ item.itineraries[0].segments[-1].arrival.iataCode }}</span>
+                                <span class="city">Destination</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-bottom">
+                        <div class="flight-meta">
+                            <span><i class="far fa-clock"></i> Durasi: {{ item.itineraries[0].duration[2:] | lower }}</span>
+                        </div>
+                        <div class="actions">
+                            <a href="/remove-from-cart/{{ item.id }}" class="action-delete" title="Hapus">
+                                🗑️ Hapus
+                            </a>
+                            <a href="/checkout/{{ item.id }}" class="action-preview">
+                                📄 Pratinjau Tiket
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state-pro">
+                    <div class="empty-icon">🛒</div>
+                    <h3>Keranjang Anda Kosong</h3>
+                    <p>Sepertinya Anda belum memilih penerbangan apapun.</p>
+                    <a href="/products" class="btn-browse">Cari Penerbangan</a>
+                </div>
+            {% endif %}
+        </div>
+
+        {% if cart %}
+        <aside class="cart-sidebar">
+            <div class="summary-card-pro">
+                <h3>Ringkasan Transaksi</h3>
+                <div class="summary-details">
+                    <div class="detail-row">
+                        <span>Subtotal ({{ cart|length }} Tiket)</span>
+                        <span>IDR {{ "{:,.0f}".format(total) }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Pajak & Biaya Layanan</span>
+                        <span class="free">Termasuk</span>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="detail-row total">
+                        <span>Total Pembayaran</span>
+                        <span class="total-price">IDR {{ "{:,.0f}".format(total) }}</span>
+                    </div>
+                </div>
+                
+                <div class="summary-footer">
+                    <a href="/checkout-cart" class="btn-checkout-pro">
+                        <span>💳 Lanjutkan Pembayaran</span>
+                    </a>
+                    <a href="/clear-cart" class="btn-clear-pro">Kosongkan Keranjang</a>
+                </div>
+            </div>
+            
+            <div class="security-note">
+                🔒 Pembayaran aman & terenkripsi
+            </div>
+        </aside>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Travel<span class="brand">Ku</span></h1>
+    <p>Cari tiket pesawat cepat, aman, dan terpercaya</p>
+</section>
+
+
+<!-- SEARCH -->
+<section class="search-section">
+    <form class="search-card" action="/products" method="POST">
+        <select onchange="fillRoute(this.value)" required>
+            <option value="">🌍 Pilih Rute Populer</option>
+            <option value="CGK-DPS">Jakarta → Bali</option>
+            <option value="CGK-SUB">Jakarta → Surabaya</option>
+            <option value="CGK-JOG">Jakarta → Yogyakarta</option>
+            <option value="CGK-MED">Jakarta → Medan</option>
+        </select>
+
+        <input type="hidden" name="origin" id="origin">
+        <input type="hidden" name="destination" id="destination">
+
+        <input type="date" name="date" required>
+
+        <button>🔍 Cari Tiket</button>
+    </form>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+    <div class="features-grid">
+        <div class="feature-card">
+            <h3>✈️ Banyak Maskapai</h3>
+            <p>Pilihan penerbangan lengkap dari berbagai maskapai terpercaya.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>💰 Harga Terbaik</h3>
+            <p>Bandingkan harga dan dapatkan tiket dengan harga paling hemat.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🔒 Pembayaran Aman</h3>
+            <p>Transaksi aman dengan sistem pembayaran yang terjamin.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>📞 Layanan 24 Jam</h3>
+            <p>Tim support siap membantu perjalanan Anda kapan saja.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PROMO -->
+<section class="promo-section">
+    <h2 class="section-title">🔥 Promo Spesial Hari Ini</h2>
+
+    <div class="promo-grid">
+        <div class="promo-card">
+            <h3>Jakarta → Bali</h3>
+            <p>Mulai dari <b>IDR 950.000</b></p>
+        </div>
+
+        <div class="promo-card">
+            <h3>Jakarta → Surabaya</h3>
+            <p>Mulai dari <b>IDR 650.000</b></p>
+        </div>
+
+        <div class="promo-card">
+            <h3>Jakarta → Medan</h3>
+            <p>Mulai dari <b>IDR 1.250.000</b></p>
+        </div>
+    </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section">
+    <h2 class="section-title">Kenapa Pilih TravelKu?</h2>
+
+
+    <ul class="why-list">
+        <li>✔ Tiket resmi & terpercaya</li>
+        <li>✔ Proses pemesanan cepat</li>
+        <li>✔ Tampilan tiket profesional</li>
+        <li>✔ Bisa print tiket kapan saja</li>
+    </ul>
+</section>
+
+<script>
+function fillRoute(val) {
+    const r = val.split("-");
+    document.getElementById("origin").value = r[0];
+    document.getElementById("destination").value = r[1];
+}
+</script>
+
+{% endblock %}

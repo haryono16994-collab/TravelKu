@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="contact-container">
+    <div class="contact-grid">
+        <div class="contact-info">
+            <h2>Hubungi Kami 📞</h2>
+            <p>Punya pertanyaan atau butuh bantuan dalam pemesanan tiket? Tim support kami siap melayani Anda 24/7.</p>
+            
+            <div class="info-item">
+                <div class="icon">📍</div>
+                <div>
+                    <h4>Kantor Pusat</h4>
+                    <p>Jl. Jenderal Sudirman No. 123, Jakarta Pusat, Indonesia</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="icon">📧</div>
+                <div>
+                    <h4>Email Support</h4>
+                    <p>support@travelku.com</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="icon">📱</div>
+                <div>
+                    <h4>WhatsApp</h4>
+                    <p>+62 812 3456 7890</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <form action="#">
+                <h3>Kirim Pesan</h3>
+                <div class="input-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" placeholder="Masukkan nama Anda..." required>
+                </div>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="contoh@email.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Pesan</label>
+                    <textarea rows="5" placeholder="Apa yang bisa kami bantu?"></textarea>
+                </div>
+                <button type="submit" class="btn-send">Kirim Pesan</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

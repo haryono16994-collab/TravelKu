@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="boarding-pass-wrapper">
+    <div class="boarding-pass">
+        <div class="bp-header">
+            <div class="bp-logo">
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="TravelKu Logo">
+            </div>
+            <div class="bp-barcode-top">
+                <p style="font-size: 10px; margin:0;">BOARDING PASS</p>
+            </div>
+        </div>
+
+        <div class="bp-passenger">
+            <p>NAME OF PASSENGER</p>
+            <h3>{{ flight.passenger_name if flight.passenger_name else 'GUEST USER' }}</h3>
+        </div>
+
+        {% set first = flight.itineraries[0].segments[0] %}
+        {% set last = flight.itineraries[0].segments[-1] %}
+        <div class="bp-route">
+            <div class="bp-from">
+                <p>FROM</p>
+                <h2>{{ first.departure.iataCode }}</h2>
+                <p>Airport</p>
+            </div>
+            <div class="bp-plane">✈</div>
+            <div class="bp-to">
+                <p>TO</p>
+                <h2>{{ last.arrival.iataCode }}</h2>
+                <p>Airport</p>
+            </div>
+        </div>
+
+        <div class="bp-flight-info">
+            <div><b>FLIGHT:</b><br>{{ first.carrierCode }} {{ first.number }}</div>
+            <div><b>DATE:</b><br>{{ first.departure.at | datetime('%d %b %Y') }}</div>
+            <div><b>DEPARTURE:</b><br>{{ first.departure.at | datetime('%H:%M') }}</div>
+            <div><b>GATE:</b><br>{{ first.departure.terminal if first.departure.terminal else 'TBA' }}</div>
+            <div><b>SEAT:</b><br>32A</div>
+            <div><b>CLASS:</b><br>ECONOMY</div>
+        </div>
+
+        <div class="bp-barcode-bottom">
+            <hr>
+            <p>BOOKING REF: <b>{{ flight.id | upper }}</b></p>
+            <img src="https://bwipjs-api.metafloor.com/?bcid=code128&text={{ flight.id }}&scale=2&rotate=N&includetext" alt="Barcode">
+        </div>
+    </div>
+
+    <div class="bp-print-btn">
+        <button onclick="window.print()">🖨 Cetak Tiket Sekarang</button>
+        <p><a href="/cart"> Kembali ke Keranjang</a></p>
+    </div>
+</div>
+
+<style>
+.boarding-pass-wrapper {
+    padding: 20px;
+}
+.boarding-pass {
+    max-width: 600px;
+    margin: 0 auto;
+    border: 2px solid #333;
+    padding: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    background: #fff;
+    color: #000;
+}
+
+.bp-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+}
+
+.bp-logo img { height: 40px; }
+
+.bp-passenger { margin-top: 15px; }
+.bp-passenger p { margin: 0; font-size: 12px; }
+.bp-passenger h3 { margin: 5px 0; font-size: 22px; text-transform: uppercase; }
+
+.bp-route {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f0f0f0;
+    padding: 15px;
+    margin: 15px 0;
+    border: 1px dashed #333;
+}
+
+.bp-from h2, .bp-to h2 { font-size: 40px; margin: 0; }
+.bp-plane { font-size: 30px; }
+
+.bp-flight-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.bp-barcode-bottom {
+    text-align: center;
+    margin-top: 20px;
+}
+.bp-barcode-bottom img { max-width: 250px; }
+
+.bp-print-btn { text-align: center; margin-top: 30px; }
+.bp-print-btn button {
+    background: #1a237e;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* CSS KHUSUS PRINT */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    .boarding-pass, .boarding-pass * {
+        visibility: visible;
+    }
+    .boarding-pass {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none;
+    }
+    .bp-print-btn {
+        display: none !important;
+    }
+}
+</style>
+
+{% endblock %}
